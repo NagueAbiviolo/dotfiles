@@ -1,6 +1,6 @@
 # dotfiles — Catppuccin Mocha no Hyprland (Fedora)
 
-Rice Catppuccin Mocha para **Hyprland 0.57 (config em Lua)** no Fedora 44, com dois monitores
+Rice Catppuccin Mocha para **Hyprland 0.57 (config em Lua)** no Fedora 45, com dois monitores
 (um horizontal e um vertical). A cor de destaque é trocável e se espalha pelo sistema inteiro.
 
 ![os dois monitores](prints/dois-monitores.jpg)
