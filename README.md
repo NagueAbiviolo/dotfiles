@@ -3,7 +3,19 @@
 Rice Catppuccin Mocha para **Hyprland 0.57 (config em Lua)** no Fedora 44, com dois monitores
 (um horizontal e um vertical). A cor de destaque é trocável e se espalha pelo sistema inteiro.
 
-![monitor vertical](prints/vertical.png)
+![os dois monitores](prints/dois-monitores.jpg)
+
+| | |
+|---|---|
+| ![área de trabalho](prints/desktop.jpg) | ![terminal: btop, cava, fastfetch](prints/terminal.jpg) |
+| **Área de trabalho** com waybar | **Terminal**: btop, cava e fastfetch no kitty |
+| ![seletor de papel de parede](prints/seletor.jpg) | ![menu de cores do tema.sh](prints/tema.jpg) |
+| **Super+W**: seletor de papel de parede | **tema.sh**: escolha da cor de destaque |
+| ![colinha de atalhos](prints/atalhos.jpg) | ![YouTube Music](prints/ytmusic.jpg) |
+| **Super+F1**: colinha de atalhos | **YouTube Music** no scratchpad (Super+M) |
+
+<p align="center"><img src="prints/vertical.jpg" width="320" alt="monitor vertical com widgets"><br>
+<b>Monitor vertical</b>: widgets no modo mínimo</p>
 
 ## Destaques
 
