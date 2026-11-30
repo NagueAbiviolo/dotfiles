@@ -1,0 +1,57 @@
+# Tema do GRUB — Catppuccin Mocha / Mauve
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#11111b"
+terminal-font: "Adwaita Sans Regular 16"
+
++ label {
+    left = 0 width = 100% top = 36% height = 50
+    align = "center"
+    text = "Escolha o sistema"
+    font = "Cantarell Bold 34"
+    color = "#cdd6f4"
+}
+
++ boot_menu {
+    left = 33% width = 34%
+    top = 45% height = 16%
+    item_font = "Adwaita Sans Regular 24"
+    item_color = "#bac2de"
+    selected_item_font = "Adwaita Sans Regular 24"
+    selected_item_color = "#11111b"
+    selected_item_pixmap_style = "select_*.png"
+    icon_width = 36
+    icon_height = 36
+    item_icon_space = 18
+    item_height = 64
+    item_padding = 14
+    item_spacing = 12
+    scrollbar = false
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 37% width = 26%
+    top = 63% height = 10
+    show_text = false
+    bar_style = "progress_bar_*.png"
+    highlight_style = "progress_hl_*.png"
+}
+
++ label {
+    id = "__timeout__"
+    left = 0 width = 100% top = 65% height = 30
+    align = "center"
+    text = "Iniciando em %d s"
+    font = "Adwaita Sans Regular 16"
+    color = "#a6adc8"
+}
+
++ label {
+    left = 0 width = 100% top = 76% height = 30
+    align = "center"
+    text = "↑ ↓  escolher    ·    Enter  iniciar    ·    E  editar    ·    C  linha de comando"
+    font = "Adwaita Sans Regular 16"
+    color = "#7f849c"
+}

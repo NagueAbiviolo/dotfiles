@@ -1,0 +1,13 @@
+/* Seletor de papel de parede (Super+W) — Catppuccin Mocha */
+@define-color accent #89b4fa; /* destaque: tema.sh troca */
+* { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; }
+window { background-color: rgba(30, 30, 46, 0.88); border: 2px solid @accent; border-radius: 14px; }
+#outer-box { padding: 14px; }
+#input { margin-bottom: 12px; padding: 8px 12px; border-radius: 10px; border: none;
+         background-color: #313244; color: #cdd6f4; caret-color: @accent; }
+#input:focus { box-shadow: 0 0 0 2px @accent; }
+#entry { margin: 6px; padding: 8px; border-radius: 12px; background-color: transparent; }
+#entry:selected { background-color: alpha(@accent, 0.25); outline: none; }
+#img { border-radius: 8px; margin-bottom: 6px; }
+#text { color: #a6adc8; }
+#entry:selected #text { color: #cdd6f4; }

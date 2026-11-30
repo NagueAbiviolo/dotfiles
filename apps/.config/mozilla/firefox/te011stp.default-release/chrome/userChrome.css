@@ -1,0 +1,93 @@
+/* Rice Catppuccin Mocha — complementa o tema do AMO (Catppuccin Mocha Mauve).
+   --ctp-accent é trocado pelo ~/.config/hypr/scripts/tema.sh (vale ao reabrir o Firefox). */
+:root {
+  --ctp-base: #1e1e2e;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+  --ctp-surface0: #313244;
+  --ctp-surface1: #45475a;
+  --ctp-text: #cdd6f4;
+  --ctp-accent: #89b4fa; /* destaque: tema.sh troca */
+  --rice-radius: 10px;
+}
+
+/* Abas verticais: arredondadas, aba ativa com borda na cor de destaque */
+#tabbrowser-tabs[orient="vertical"] .tab-background {
+  border-radius: var(--rice-radius) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tab-background:is([selected], [multiselected]) {
+  background: var(--ctp-surface0) !important;
+  box-shadow: inset 3px 0 0 var(--ctp-accent) !important;
+}
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):hover .tab-background {
+  background: color-mix(in srgb, var(--ctp-surface0) 60%, transparent) !important;
+}
+
+/* Some com o divisor entre sidebar e conteúdo */
+#sidebar-launcher-splitter { opacity: 0 !important; }
+
+/* Barra de URL arredondada com foco na cor de destaque */
+#urlbar-background { border-radius: var(--rice-radius) !important; }
+#urlbar[focused] > #urlbar-background {
+  outline: 1px solid var(--ctp-accent) !important;
+  outline-offset: -1px;
+}
+
+/* Seleção de texto e menus */
+::selection { background: var(--ctp-accent) !important; color: var(--ctp-crust) !important; }
+menupopup, panel { --panel-border-radius: var(--rice-radius) !important; }
+
+/* O tema do AMO é o Mauve: as partes coloridas dele passam a usar a cor de destaque */
+:root {
+  --lwt-tab-line-color: var(--ctp-accent) !important;
+  /* ícones da barra, pastas dos favoritos etc. (cor "icons" do tema) */
+  --lwt-toolbarbutton-icon-fill: var(--ctp-accent) !important;
+  --toolbarbutton-icon-fill: var(--ctp-accent) !important;
+  --lwt-toolbarbutton-icon-fill-attention: var(--ctp-accent) !important;
+  /* bordas e separadores */
+  --sidebar-border-color: var(--ctp-accent) !important;
+  --lwt-sidebar-highlight-background-color: var(--ctp-accent) !important;
+  --sidebar-highlight-background-color: var(--ctp-accent) !important;
+  --arrowpanel-border-color: var(--ctp-accent) !important;
+  --panel-border-color: var(--ctp-accent) !important;
+  --lwt-background-tab-separator-color: var(--ctp-accent) !important;
+  --toolbarseparator-color: var(--ctp-accent) !important;
+  --lwt-toolbar-vertical-separator: var(--ctp-accent) !important;
+  --urlbar-separator-color: var(--ctp-accent) !important;
+  /* aba carregando, texto selecionado na barra de endereço */
+  --tab-loading-fill: var(--ctp-accent) !important;
+  --lwt-toolbar-field-highlight: var(--ctp-accent) !important;
+  --toolbar-field-focus-border-color: var(--ctp-accent) !important;
+  --tab-selected-line-color: var(--ctp-accent) !important;
+  --toolbarbutton-icon-fill-attention: var(--ctp-accent) !important;
+  --focus-outline-color: var(--ctp-accent) !important;
+  --color-accent-primary: var(--ctp-accent) !important;
+  --color-accent-primary-hover: color-mix(in srgb, var(--ctp-accent) 85%, white) !important;
+  --color-accent-primary-active: color-mix(in srgb, var(--ctp-accent) 70%, white) !important;
+  --button-primary-bgcolor: var(--ctp-accent) !important;
+  --button-primary-hover-bgcolor: color-mix(in srgb, var(--ctp-accent) 85%, white) !important;
+  --button-primary-active-bgcolor: color-mix(in srgb, var(--ctp-accent) 70%, white) !important;
+  --button-primary-color: var(--ctp-crust) !important;
+  --toolbar-field-focus-border-color: var(--ctp-accent) !important;
+  --urlbarView-highlight-background: color-mix(in srgb, var(--ctp-accent) 30%, var(--ctp-base)) !important;
+  --urlbarView-highlight-color: var(--ctp-text) !important;
+  --arrowpanel-dimmed: color-mix(in srgb, var(--ctp-accent) 12%, transparent) !important;
+}
+/* links "acionados" (ex.: download concluído, ícones com atenção) */
+#downloads-button[attention="success"] .toolbarbutton-icon,
+#downloads-indicator-progress-inner { fill: var(--ctp-accent) !important; }
+
+/* Barra de endereço: o Firefox define as cores de foco no próprio #urlbar/#nav-bar,
+   então a troca no :root não alcança — aplica direto (nome antigo e novo do fundo) */
+#navigator-toolbox, #nav-bar, #urlbar, #searchbar {
+  --toolbar-field-focus-border-color: var(--ctp-accent) !important;
+  --focus-outline-color: var(--ctp-accent) !important;
+  --urlbar-box-focus-bgcolor: var(--ctp-base) !important;
+}
+#urlbar[focused] :is(#urlbar-background, .urlbar-background),
+#searchbar:focus-within {
+  outline: 2px solid var(--ctp-accent) !important;
+  outline-offset: -2px !important;
+  border-color: var(--ctp-accent) !important;
+  box-shadow: none !important;
+}

@@ -1,0 +1,18 @@
+/* Páginas internas do Firefox (nova aba, about:*) na cor de destaque.
+   --ctp-accent é trocado pelo ~/.config/hypr/scripts/tema.sh (vale ao reabrir o Firefox).
+   Os sites continuam com o Stylus. */
+@-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/") {
+  :root {
+    --ctp-accent: #89b4fa; /* destaque: tema.sh troca */
+    --color-accent-primary: var(--ctp-accent) !important;
+    --color-accent-primary-hover: color-mix(in srgb, var(--ctp-accent) 85%, white) !important;
+    --color-accent-primary-active: color-mix(in srgb, var(--ctp-accent) 70%, white) !important;
+    --button-background-color-primary: var(--ctp-accent) !important;
+    --button-background-color-primary-hover: color-mix(in srgb, var(--ctp-accent) 85%, white) !important;
+    --button-text-color-primary: #11111b !important;
+    --focus-outline-color: var(--ctp-accent) !important;
+    --newtab-primary-action-background: var(--ctp-accent) !important;
+    --link-color: var(--ctp-accent) !important;
+  }
+  ::selection { background: var(--ctp-accent) !important; color: #11111b !important; }
+}

@@ -1,0 +1,230 @@
+/* Catppuccin Mocha para YouTube Music
+   --ctp-accent / --ctp-accent2 são trocados pelo ~/.config/hypr/scripts/tema.sh */
+html, html[dark], ytmusic-app {
+  --ctp-accent: #89b4fa; --ctp-accent2: #b4befe;
+  --ctp-crust: #11111b; --ctp-mantle: #181825; --ctp-base: #1e1e2e;
+  --ctp-surface0: #313244; --ctp-surface1: #45475a; --ctp-surface2: #585b70;
+  --ctp-overlay0: #6c7086; --ctp-subtext0: #a6adc8; --ctp-subtext1: #bac2de;
+  --ctp-text: #cdd6f4; --ctp-red: #f38ba8;
+  --ctp-accent-soft: color-mix(in srgb, var(--ctp-accent) 18%, transparent);
+
+  --ytmusic-background: var(--ctp-base) !important;
+  --ytmusic-general-background-a: var(--ctp-base) !important;
+  --ytmusic-general-background-b: var(--ctp-base) !important;
+  --ytmusic-general-background-c: var(--ctp-base) !important;
+  --ytmusic-brand-background-solid: var(--ctp-mantle) !important;
+  --ytmusic-brand-background-translucent: rgba(24,24,37,.9) !important;
+  --ytmusic-nav-bar: var(--ctp-mantle) !important;
+  --ytmusic-player-bar-background: var(--ctp-crust) !important;
+  --ytmusic-text-primary: var(--ctp-text) !important;
+  --ytmusic-text-secondary: var(--ctp-subtext0) !important;
+  --ytmusic-search-background: var(--ctp-surface0) !important;
+  --ytmusic-divider: var(--ctp-surface0) !important;
+  --ytmusic-overlay-background-solid: var(--ctp-base) !important;
+  --ytmusic-overlay-background-medium: rgba(17,17,27,.6) !important;
+  --ytmusic-overlay-background-heavy: rgba(17,17,27,.8) !important;
+
+  --yt-spec-base-background: var(--ctp-base) !important;
+  --yt-spec-raised-background: var(--ctp-mantle) !important;
+  --yt-spec-menu-background: var(--ctp-surface0) !important;
+  --yt-spec-general-background-a: var(--ctp-base) !important;
+  --yt-spec-text-primary: var(--ctp-text) !important;
+  --yt-spec-text-secondary: var(--ctp-subtext0) !important;
+  --yt-spec-call-to-action: var(--ctp-accent) !important;
+  --yt-spec-static-brand-red: var(--ctp-accent) !important;
+  --yt-spec-brand-icon-active: var(--ctp-accent) !important;
+  --yt-spec-icon-active-other: var(--ctp-text) !important;
+  --yt-spec-10-percent-layer: var(--ctp-surface0) !important;
+  --yt-spec-touch-response: var(--ctp-surface1) !important;
+  --paper-slider-active-color: var(--ctp-accent) !important;
+  --paper-slider-knob-color: var(--ctp-accent) !important;
+  --paper-slider-container-color: var(--ctp-surface1) !important;
+  --paper-slider-secondary-color: var(--ctp-surface2) !important;
+  --paper-tab-ink: var(--ctp-accent) !important;
+  --paper-tabs-selection-bar-color: var(--ctp-accent) !important;
+}
+
+/* ---------- fundos: conteúdo em base, barra lateral + topo em mantle ("L") ---------- */
+body, ytmusic-app, ytmusic-app-layout, #layout { background: var(--ctp-base) !important; }
+ytmusic-browse-response, ytmusic-section-list-renderer, ytmusic-tabbed-search-results-renderer,
+#contents.ytmusic-section-list-renderer, ytmusic-carousel-shelf-renderer,
+ytmusic-shelf-renderer { background: transparent !important; }
+ytmusic-app-layout > [slot="guide"], #guide-wrapper, #guide-content, #mini-guide,
+#mini-guide-background, ytmusic-guide-renderer, #mini-guide-renderer,
+tp-yt-app-drawer #contentContainer {
+  background: var(--ctp-mantle) !important; border-right: none !important;
+}
+ytmusic-nav-bar, #nav-bar-background, #nav-bar-divider {
+  background: var(--ctp-mantle) !important; border: none !important;
+}
+/* sem o degradê colorido do topo (cortava desalinhado) */
+ytmusic-browse-response > #background, #background.immersive-background,
+ytmusic-fullbleed-thumbnail-renderer[is-background] { display: none !important; }
+.background-gradient { background: none !important; background-image: none !important; }
+
+/* ---------- barra lateral: item ativo com pílula no destaque ---------- */
+ytmusic-guide-entry-renderer tp-yt-paper-item { border-radius: 10px !important; transition: background .15s; }
+ytmusic-guide-entry-renderer:hover tp-yt-paper-item { background: var(--ctp-surface0) !important; }
+ytmusic-guide-entry-renderer[active] tp-yt-paper-item {
+  background: var(--ctp-accent-soft) !important;
+}
+ytmusic-guide-entry-renderer[active] .title,
+ytmusic-guide-entry-renderer[active] yt-icon { color: var(--ctp-accent) !important; fill: var(--ctp-accent) !important; }
+
+/* ---------- busca ---------- */
+ytmusic-search-box #input-box, ytmusic-search-box .search-box {
+  background: var(--ctp-surface0) !important; border-radius: 12px !important;
+  border: 1px solid transparent !important; transition: border-color .15s;
+}
+ytmusic-search-box[opened] .search-box, ytmusic-search-box[opened] #input-box {
+  border-color: var(--ctp-accent) !important;
+}
+ytmusic-search-box #suggestion-list, ytmusic-search-suggestions-section {
+  background: var(--ctp-mantle) !important;
+}
+ytmusic-search-suggestion:hover, ytmusic-search-suggestion[selected] { background: var(--ctp-surface0) !important; }
+
+/* ---------- chips (Relaxar, Energia...) ---------- */
+ytmusic-chip-cloud-chip-renderer a, ytmusic-chip-cloud-chip-renderer .gradient-box {
+  background: var(--ctp-surface0) !important; border: none !important; border-radius: 10px !important;
+}
+ytmusic-chip-cloud-chip-renderer:hover a { background: var(--ctp-surface1) !important; }
+ytmusic-chip-cloud-chip-renderer[is-selected] a,
+ytmusic-chip-cloud-chip-renderer[chip-style="STYLE_PRIMARY"] a {
+  background: var(--ctp-accent) !important; color: var(--ctp-crust) !important;
+}
+
+/* ---------- listas de músicas: hover e faixa tocando ---------- */
+ytmusic-responsive-list-item-renderer, ytmusic-player-queue-item {
+  border-radius: 10px !important; transition: background .15s;
+}
+ytmusic-responsive-list-item-renderer:hover, ytmusic-player-queue-item:hover {
+  background: var(--ctp-surface0) !important;
+}
+ytmusic-responsive-list-item-renderer[play-button-state="playing"],
+ytmusic-responsive-list-item-renderer[play-button-state="paused"],
+ytmusic-player-queue-item[play-button-state="playing"],
+ytmusic-player-queue-item[play-button-state="paused"],
+ytmusic-player-queue-item[selected] {
+  background: var(--ctp-accent-soft) !important;
+}
+ytmusic-player-queue-item[selected] .song-title,
+ytmusic-responsive-list-item-renderer[play-button-state="playing"] .title { color: var(--ctp-accent) !important; }
+
+/* capas e cards */
+img, #thumbnail, .thumbnail, ytmusic-thumbnail-renderer { border-radius: 10px !important; }
+ytmusic-two-row-item-renderer .image-wrapper, ytmusic-two-row-item-renderer #thumbnail {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+ytmusic-two-row-item-renderer:hover .image-wrapper {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0,0,0,.45);
+}
+/* avatares de artista continuam redondos */
+ytmusic-two-row-item-renderer[aspect-ratio="MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"][is-circle] img,
+.circle img, img.circle { border-radius: 50% !important; }
+
+/* links passando o mouse */
+yt-formatted-string a:hover, .yt-simple-endpoint:hover { color: var(--ctp-accent) !important; text-decoration: none !important; }
+
+/* botões de ação (Tocar, Ordem aleatória...) */
+ytmusic-play-button-renderer { --ytmusic-play-button-icon-color: var(--ctp-crust) !important;
+  --ytmusic-play-button-background-color: var(--ctp-accent) !important; }
+yt-button-renderer[button-renderer][is-icon-button="false"] a,
+ytmusic-menu-renderer yt-button-shape button.yt-spec-button-shape-next--filled {
+  border-radius: 12px !important;
+}
+.yt-spec-button-shape-next--filled.yt-spec-button-shape-next--mono {
+  background: var(--ctp-accent) !important; color: var(--ctp-crust) !important;
+}
+.yt-spec-button-shape-next--outline.yt-spec-button-shape-next--mono,
+.yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono {
+  background: var(--ctp-surface0) !important; border-color: transparent !important; color: var(--ctp-text) !important;
+}
+
+/* ---------- barra do player ---------- */
+ytmusic-player-bar {
+  background: var(--ctp-crust) !important;
+  border-top: 1px solid var(--ctp-surface0) !important;
+}
+#progress-bar #primaryProgress, #sliderBar #primaryProgress,
+tp-yt-paper-slider #primaryProgress {
+  background: linear-gradient(90deg, var(--ctp-accent), var(--ctp-accent2)) !important;
+}
+#progress-bar .slider-knob-inner, tp-yt-paper-slider .slider-knob-inner {
+  background: var(--ctp-accent2) !important; border-color: var(--ctp-accent2) !important;
+}
+ytmusic-player-bar #play-pause-button {
+  background: var(--ctp-accent) !important; border-radius: 50% !important;
+  --iron-icon-fill-color: var(--ctp-crust) !important; color: var(--ctp-crust) !important;
+  transition: transform .15s;
+}
+ytmusic-player-bar #play-pause-button yt-icon, ytmusic-player-bar #play-pause-button .yt-icon-shape { fill: var(--ctp-crust) !important; color: var(--ctp-crust) !important; }
+ytmusic-player-bar #play-pause-button:hover { transform: scale(1.08); }
+ytmusic-player-bar .left-controls tp-yt-paper-icon-button:not(#play-pause-button):hover,
+ytmusic-player-bar .right-controls tp-yt-paper-icon-button:hover { color: var(--ctp-accent) !important; }
+/* repetir / aleatório ligados */
+ytmusic-player-bar tp-yt-paper-icon-button.repeat[aria-pressed="true"],
+ytmusic-player-bar [title*="Repetir"]:not([title*="desativado"]):not([aria-label*="desativado"]) { color: var(--ctp-accent) !important; }
+ytmusic-like-button-renderer[like-status="LIKE"] #button-shape-like button,
+ytmusic-like-button-renderer[like-status="LIKE"] .like { color: var(--ctp-accent) !important; }
+ytmusic-like-button-renderer[like-status="DISLIKE"] #button-shape-dislike button { color: var(--ctp-red) !important; }
+ytmusic-player-bar .image { border-radius: 8px !important; }
+
+/* ---------- tela "Tocando agora" ---------- */
+ytmusic-player-page, #player-page, #main-panel, #side-panel,
+ytmusic-player-page #tab-renderer { background: var(--ctp-base) !important; }
+#side-panel { background: var(--ctp-mantle) !important; border-radius: 14px 0 0 0 !important; }
+ytmusic-player-page tp-yt-paper-tab.iron-selected { color: var(--ctp-accent) !important; }
+ytmusic-player-page tp-yt-paper-tabs #selectionBar { border-color: var(--ctp-accent) !important; }
+ytmusic-player { border-radius: 14px !important; overflow: hidden; }
+/* letra (nativa e do plugin synced-lyrics) */
+ytmusic-description-shelf-renderer .description { color: var(--ctp-subtext1) !important; line-height: 1.8 !important; }
+.synced-line { color: var(--ctp-overlay0) !important; }
+.synced-line.current, .synced-line.current * { color: var(--ctp-accent) !important; }
+.synced-line.previous { color: var(--ctp-subtext0) !important; }
+
+/* ---------- menus, diálogos, avisos ---------- */
+tp-yt-paper-listbox, ytmusic-menu-popup-renderer, tp-yt-iron-dropdown, ytmusic-multi-page-menu-renderer {
+  background: var(--ctp-mantle) !important; border-radius: 12px !important;
+}
+ytmusic-menu-popup-renderer, ytmusic-multi-page-menu-renderer {
+  border: 1px solid var(--ctp-surface0) !important; box-shadow: 0 10px 30px rgba(0,0,0,.5) !important;
+}
+ytmusic-menu-navigation-item-renderer:hover, ytmusic-menu-service-item-renderer:hover,
+ytmusic-toggle-menu-service-item-renderer:hover, tp-yt-paper-item:hover {
+  background: var(--ctp-surface0) !important;
+}
+tp-yt-paper-dialog, ytmusic-dialog, yt-confirm-dialog-renderer {
+  background: var(--ctp-mantle) !important; border-radius: 14px !important;
+  border: 1px solid var(--ctp-surface0) !important;
+}
+tp-yt-paper-toast, yt-notification-action-renderer {
+  background: var(--ctp-surface0) !important; color: var(--ctp-text) !important; border-radius: 10px !important;
+}
+
+/* ---------- miudezas ---------- */
+::selection { background: var(--ctp-accent) !important; color: var(--ctp-crust) !important; }
+::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ctp-surface1); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ctp-accent); }
+:focus-visible { outline: 2px solid var(--ctp-accent) !important; outline-offset: 2px; }
+
+/* ---------- plugin Blur Navigation Bar: mantle translúcido em vez do preto ---------- */
+html ytmusic-app-layout #nav-bar-background,
+html #header.ytmusic-item-section-renderer,
+html ytmusic-tabs.stuck {
+  background: rgba(24,24,37,.55) !important;
+  backdrop-filter: blur(14px) saturate(1.3) !important;
+}
+html ytmusic-app-layout #nav-bar-divider { display: none !important; }
+
+/* ---------- plugin in-app-menu: barra de título no tema ---------- */
+:root { --titlebar-background-color: var(--ctp-mantle) !important; }
+.cet-titlebar, .cet-container .cet-titlebar { background: var(--ctp-mantle) !important; color: var(--ctp-subtext0) !important; }
+.cet-menubar-menu-container, .cet-menubar .cet-menubar-menu-container {
+  background: var(--ctp-mantle) !important; border: 1px solid var(--ctp-surface0) !important; border-radius: 10px !important;
+}
+.cet-action-item:hover > .cet-action-menu-item, .cet-menubar-menu-button:hover, .cet-menubar-menu-button.open {
+  background: var(--ctp-surface0) !important; color: var(--ctp-text) !important;
+}

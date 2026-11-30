@@ -1,0 +1,398 @@
+// GERADO por ~/.config/waybar/gerar-config.py — edite lá e rode o script.
+[
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "output": "!HDMI-A-1",
+    "name": "principal",
+    "modules-left": [
+      "custom/logo",
+      "hyprland/workspaces",
+      "mpris",
+      "custom/cava"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "custom/modojogo",
+      "idle_inhibitor",
+      "group/sistema",
+      "tray",
+      "group/controle"
+    ],
+    "custom/logo": {
+      "format": "\uf30a",
+      "tooltip": false,
+      "on-click": "fuzzel"
+    },
+    "hyprland/workspaces": {
+      "format": "{icon} {windows}",
+      "format-icons": {
+        "active": "\uf111",
+        "default": "\uf111",
+        "empty": "\uf10c",
+        "urgent": "\uf111"
+      },
+      "persistent-workspaces": {
+        "*": 5
+      },
+      "window-rewrite": {
+        "class<org.mozilla.firefox|firefox>": "\udb80\ude39",
+        "class<kitty>": "\udb80\udd1b",
+        "class<[Cc]ode|com.microsoft.VSCode|code-oss>": "\udb82\ude1e",
+        "class<org.gnome.Nautilus|nautilus|thunar|Thunar>": "\udb80\ude4b",
+        "class<dev.vencord.Vesktop|vesktop|discord>": "\udb81\ude6f",
+        "class<com.github.th-ch.youtube-music>": "\udb81\udf5a",
+        "class<[Cc]hromium.*|google-chrome.*>": "\udb80\udeaf",
+        "class<com.bitwarden.desktop|Bitwarden>": "\udb81\udc98",
+        "class<zapzap|com.rtosta.zapzap>": "\udb81\udda3",
+        "class<io.ente.auth>": "\udb82\uddaf",
+        "class<Insomnia>": "\udb84\udc9b",
+        "class<libreoffice-writer>": "\udb80\ude2c",
+        "class<libreoffice-calc>": "\udb80\ude1b",
+        "class<libreoffice-impress>": "\udb80\ude27",
+        "class<libreoffice.*|soffice>": "\udb80\ude19",
+        "class<[Ss]team.*>": "\udb81\udcd3",
+        "class<com.obsproject.Studio|obs>": "\udb81\udc4a",
+        "class<[Gg]imp.*>": "\udb80\udfd8",
+        "class<GameMaker.*|gamemaker.*>": "\udb80\ude96",
+        "class<org.pulseaudio.pavucontrol|pavucontrol>": "\udb81\udd7e",
+        "class<[Mm]ysql-workbench.*|MySQL Workbench>": "\udb80\uddbc",
+        "class<seletor.wallpapers>": "\udb80\udee9",
+        "class<org.gnome.Settings|gnome-control-center>": "\udb81\udc93"
+      },
+      "window-rewrite-default": "\uf2d2",
+      "format-window-separator": " ",
+      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "mpris": {
+      "format": "{status_icon}  {title} <span alpha='60%'>\u00b7 {artist}</span>",
+      "format-paused": "{status_icon}  {title}",
+      "status-icons": {
+        "playing": "\udb81\udc0a",
+        "paused": "\udb80\udfe4",
+        "stopped": "\udb81\udcdb"
+      },
+      "title-len": 28,
+      "artist-len": 18,
+      "on-click": "playerctl play-pause",
+      "on-scroll-up": "playerctl next",
+      "on-scroll-down": "playerctl previous",
+      "tooltip-format": "\udb81\udf5a  {title}\n{artist} \u2014 {album}"
+    },
+    "custom/cava": {
+      "exec": "~/.config/waybar/scripts/cava.sh",
+      "format": "{}",
+      "tooltip": false
+    },
+    "clock": {
+      "format": "{:%H:%M}",
+      "format-alt": "\udb80\udced  {:%A, %d de %B}",
+      "tooltip-format": "<tt>{calendar}</tt>",
+      "calendar": {
+        "mode": "month",
+        "format": {
+          "months": "<span color='#89b4fa'><b>{}</b></span>",
+          "weekdays": "<span color='#7f849c'><b>{}</b></span>",
+          "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+        }
+      }
+    },
+    "custom/modojogo": {
+      "exec": "~/.config/waybar/scripts/modojogo.sh",
+      "return-type": "json",
+      "interval": 30,
+      "signal": 8,
+      "on-click": "hyprctl eval 'modos.jogo()'"
+    },
+    "idle_inhibitor": {
+      "format": "{icon}",
+      "format-icons": {
+        "activated": "\udb80\udd76",
+        "deactivated": "\udb81\udeca"
+      },
+      "tooltip-format-activated": "Tela n\u00e3o apaga nem bloqueia (clique pra desligar)",
+      "tooltip-format-deactivated": "Clique pra a tela n\u00e3o apagar/bloquear"
+    },
+    "group/sistema": {
+      "orientation": "horizontal",
+      "modules": [
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "network"
+      ]
+    },
+    "cpu": {
+      "format": "<span color='#89b4fa'>\udb83\udee0</span> {usage}%",
+      "interval": 3,
+      "on-click": "kitty -e btop"
+    },
+    "memory": {
+      "format": "<span color='#a6e3a1'>\udb80\udf5b</span> {percentage}%",
+      "interval": 5,
+      "tooltip-format": "{used:0.1f} / {total:0.1f} GiB"
+    },
+    "pulseaudio": {
+      "format": "<span color='#fab387'>{icon}</span> {volume}%",
+      "format-muted": "<span color='#f38ba8'>\udb81\udd81</span> mudo",
+      "format-icons": {
+        "default": [
+          "\udb81\udd7f",
+          "\udb81\udd80",
+          "\udb81\udd7e"
+        ],
+        "headphone": "\udb80\udecb"
+      },
+      "on-click": "pavucontrol",
+      "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "scroll-step": 5
+    },
+    "network": {
+      "format-ethernet": "<span color='#74c7ec'>\udb80\ude00</span>",
+      "format-wifi": "<span color='#74c7ec'>\udb81\udda9</span> {signalStrength}%",
+      "format-disconnected": "<span color='#f38ba8'>\udb81\uddaa</span>",
+      "tooltip-format": "{ifname}: {ipaddr}\n\u2193 {bandwidthDownBytes}   \u2191 {bandwidthUpBytes}",
+      "on-click": "nm-connection-editor"
+    },
+    "tray": {
+      "spacing": 8,
+      "icon-size": 16
+    },
+    "group/controle": {
+      "orientation": "horizontal",
+      "modules": [
+        "custom/notificacao",
+        "custom/energia"
+      ]
+    },
+    "custom/notificacao": {
+      "tooltip": false,
+      "format": "{icon}",
+      "return-type": "json",
+      "escape": true,
+      "format-icons": {
+        "notification": "\udb80\udc9a<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "none": "\udb80\udc9a",
+        "dnd-notification": "\udb80\udc9b<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "dnd-none": "\udb80\udc9b",
+        "inhibited-notification": "\udb80\udc9a<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "inhibited-none": "\udb80\udc9a",
+        "dnd-inhibited-notification": "\udb80\udc9b<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "dnd-inhibited-none": "\udb80\udc9b"
+      },
+      "exec-if": "which swaync-client",
+      "exec": "swaync-client -swb",
+      "on-click": "swaync-client -t -sw",
+      "on-click-right": "swaync-client -d -sw"
+    },
+    "custom/energia": {
+      "format": "\udb81\udc25",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/energia.sh"
+    }
+  },
+  {
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 6,
+    "output": [
+      "HDMI-A-1"
+    ],
+    "name": "em-pe",
+    "modules-left": [
+      "custom/logo",
+      "hyprland/workspaces"
+    ],
+    "modules-center": [
+      "clock"
+    ],
+    "modules-right": [
+      "custom/modojogo",
+      "group/controle"
+    ],
+    "custom/logo": {
+      "format": "\uf30a",
+      "tooltip": false,
+      "on-click": "fuzzel"
+    },
+    "hyprland/workspaces": {
+      "format": "{icon} {windows}",
+      "format-icons": {
+        "active": "\uf111",
+        "default": "\uf111",
+        "empty": "\uf10c",
+        "urgent": "\uf111"
+      },
+      "persistent-workspaces": {
+        "*": 5
+      },
+      "window-rewrite": {
+        "class<org.mozilla.firefox|firefox>": "\udb80\ude39",
+        "class<kitty>": "\udb80\udd1b",
+        "class<[Cc]ode|com.microsoft.VSCode|code-oss>": "\udb82\ude1e",
+        "class<org.gnome.Nautilus|nautilus|thunar|Thunar>": "\udb80\ude4b",
+        "class<dev.vencord.Vesktop|vesktop|discord>": "\udb81\ude6f",
+        "class<com.github.th-ch.youtube-music>": "\udb81\udf5a",
+        "class<[Cc]hromium.*|google-chrome.*>": "\udb80\udeaf",
+        "class<com.bitwarden.desktop|Bitwarden>": "\udb81\udc98",
+        "class<zapzap|com.rtosta.zapzap>": "\udb81\udda3",
+        "class<io.ente.auth>": "\udb82\uddaf",
+        "class<Insomnia>": "\udb84\udc9b",
+        "class<libreoffice-writer>": "\udb80\ude2c",
+        "class<libreoffice-calc>": "\udb80\ude1b",
+        "class<libreoffice-impress>": "\udb80\ude27",
+        "class<libreoffice.*|soffice>": "\udb80\ude19",
+        "class<[Ss]team.*>": "\udb81\udcd3",
+        "class<com.obsproject.Studio|obs>": "\udb81\udc4a",
+        "class<[Gg]imp.*>": "\udb80\udfd8",
+        "class<GameMaker.*|gamemaker.*>": "\udb80\ude96",
+        "class<org.pulseaudio.pavucontrol|pavucontrol>": "\udb81\udd7e",
+        "class<[Mm]ysql-workbench.*|MySQL Workbench>": "\udb80\uddbc",
+        "class<seletor.wallpapers>": "\udb80\udee9",
+        "class<org.gnome.Settings|gnome-control-center>": "\udb81\udc93"
+      },
+      "window-rewrite-default": "\uf2d2",
+      "format-window-separator": " ",
+      "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+      "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'"
+    },
+    "mpris": {
+      "format": "{status_icon}  {title} <span alpha='60%'>\u00b7 {artist}</span>",
+      "format-paused": "{status_icon}  {title}",
+      "status-icons": {
+        "playing": "\udb81\udc0a",
+        "paused": "\udb80\udfe4",
+        "stopped": "\udb81\udcdb"
+      },
+      "title-len": 28,
+      "artist-len": 18,
+      "on-click": "playerctl play-pause",
+      "on-scroll-up": "playerctl next",
+      "on-scroll-down": "playerctl previous",
+      "tooltip-format": "\udb81\udf5a  {title}\n{artist} \u2014 {album}"
+    },
+    "custom/cava": {
+      "exec": "~/.config/waybar/scripts/cava.sh",
+      "format": "{}",
+      "tooltip": false
+    },
+    "clock": {
+      "format": "{:%H:%M}",
+      "format-alt": "\udb80\udced  {:%A, %d de %B}",
+      "tooltip-format": "<tt>{calendar}</tt>",
+      "calendar": {
+        "mode": "month",
+        "format": {
+          "months": "<span color='#89b4fa'><b>{}</b></span>",
+          "weekdays": "<span color='#7f849c'><b>{}</b></span>",
+          "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+        }
+      }
+    },
+    "custom/modojogo": {
+      "exec": "~/.config/waybar/scripts/modojogo.sh",
+      "return-type": "json",
+      "interval": 30,
+      "signal": 8,
+      "on-click": "hyprctl eval 'modos.jogo()'"
+    },
+    "idle_inhibitor": {
+      "format": "{icon}",
+      "format-icons": {
+        "activated": "\udb80\udd76",
+        "deactivated": "\udb81\udeca"
+      },
+      "tooltip-format-activated": "Tela n\u00e3o apaga nem bloqueia (clique pra desligar)",
+      "tooltip-format-deactivated": "Clique pra a tela n\u00e3o apagar/bloquear"
+    },
+    "group/sistema": {
+      "orientation": "horizontal",
+      "modules": [
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "network"
+      ]
+    },
+    "cpu": {
+      "format": "<span color='#89b4fa'>\udb83\udee0</span> {usage}%",
+      "interval": 3,
+      "on-click": "kitty -e btop"
+    },
+    "memory": {
+      "format": "<span color='#a6e3a1'>\udb80\udf5b</span> {percentage}%",
+      "interval": 5,
+      "tooltip-format": "{used:0.1f} / {total:0.1f} GiB"
+    },
+    "pulseaudio": {
+      "format": "<span color='#fab387'>{icon}</span> {volume}%",
+      "format-muted": "<span color='#f38ba8'>\udb81\udd81</span> mudo",
+      "format-icons": {
+        "default": [
+          "\udb81\udd7f",
+          "\udb81\udd80",
+          "\udb81\udd7e"
+        ],
+        "headphone": "\udb80\udecb"
+      },
+      "on-click": "pavucontrol",
+      "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+      "scroll-step": 5
+    },
+    "network": {
+      "format-ethernet": "<span color='#74c7ec'>\udb80\ude00</span>",
+      "format-wifi": "<span color='#74c7ec'>\udb81\udda9</span> {signalStrength}%",
+      "format-disconnected": "<span color='#f38ba8'>\udb81\uddaa</span>",
+      "tooltip-format": "{ifname}: {ipaddr}\n\u2193 {bandwidthDownBytes}   \u2191 {bandwidthUpBytes}",
+      "on-click": "nm-connection-editor"
+    },
+    "tray": {
+      "spacing": 8,
+      "icon-size": 16
+    },
+    "group/controle": {
+      "orientation": "horizontal",
+      "modules": [
+        "custom/notificacao",
+        "custom/energia"
+      ]
+    },
+    "custom/notificacao": {
+      "tooltip": false,
+      "format": "{icon}",
+      "return-type": "json",
+      "escape": true,
+      "format-icons": {
+        "notification": "\udb80\udc9a<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "none": "\udb80\udc9a",
+        "dnd-notification": "\udb80\udc9b<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "dnd-none": "\udb80\udc9b",
+        "inhibited-notification": "\udb80\udc9a<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "inhibited-none": "\udb80\udc9a",
+        "dnd-inhibited-notification": "\udb80\udc9b<span foreground='#f38ba8'><sup>\u25cf</sup></span>",
+        "dnd-inhibited-none": "\udb80\udc9b"
+      },
+      "exec-if": "which swaync-client",
+      "exec": "swaync-client -swb",
+      "on-click": "swaync-client -t -sw",
+      "on-click-right": "swaync-client -d -sw"
+    },
+    "custom/energia": {
+      "format": "\udb81\udc25",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/energia.sh"
+    }
+  }
+]

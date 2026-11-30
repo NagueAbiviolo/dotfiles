@@ -1,0 +1,8 @@
+# dados locais / gerados
+__pycache__/
+*.pyc
+*.antes*
+*.bak
+*.part
+hyprland/.config/hypr/scripts/widgets/clima.json
+setup/grub/backup/
