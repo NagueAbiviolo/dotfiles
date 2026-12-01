@@ -73,6 +73,12 @@ hyprctl eval "hl.config({ general = { col = { active_border = { colors = { 'rgb(
 pkill -SIGUSR2 -x waybar          # recarrega o CSS
 swaync-client -rs >/dev/null 2>&1 # recarrega o CSS das notificações
 pkill -SIGUSR1 -x kitty           # kitty relê a config
+# periféricos RGB: mouse Redragon M711 (OpenRGB) e teclado Basike Ba-KEY391 sem fio (teclado-rgb.py)
+# em segundo plano: a detecção do OpenRGB leva alguns segundos; o teclado precisa estar ligado
+# LED não mostra pastel (vira branco): mesma tonalidade com saturação e brilho no máximo
+led=$(python3 -c "import colorsys; r,g,b=bytes.fromhex('$h'); hh,_,_=colorsys.rgb_to_hsv(r/255,g/255,b/255); print(''.join(f'{round(x*255):02x}' for x in colorsys.hsv_to_rgb(hh,1,1)))")
+(openrgb --noautoconnect -d "Redragon M711 Cobra" -m static -c "$led" -b 100 >/dev/null 2>&1 &)
+{ ~/.config/hypr/scripts/teclado-rgb.py "$led" >/dev/null 2>&1 || notify-send -t 4000 "Tema" "Teclado não respondeu (desligado ou dormindo?): rode tema.sh $nome de novo"; } &
 pgrep -f "bin/nwg-dock-hyprland" >/dev/null && ~/.config/hypr/scripts/dock.sh  # dock não relê CSS: reinicia
 # YouTube Music só lê o CSS ao abrir: fecha e reabre (volta no scratchpad pela regra; resumeOnStart retoma a música)
 YTM_BIN='/opt/YouTube Music/youtube-music'
