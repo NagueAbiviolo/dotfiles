@@ -1,18 +1,29 @@
 #!/bin/bash
 # Gera o pacote Catppuccin do Stylus com a cor de destaque escolhida e oferece importar.
-#   stylus-tema.sh <cor>   (chamado pelo tema.sh)
+#   stylus-tema.sh <cor>         (chamado pelo tema.sh)
+#   stylus-tema.sh --atualizar   baixa a versão nova do pacote oficial (só quando você pedir)
 # O Stylus não aceita comandos de fora: a importação é manual (Gerenciar → Importar),
 # mas a notificação abre a página e deixa o caminho do arquivo copiado.
+URL=https://github.com/catppuccin/userstyles/releases/download/all-userstyles-export/import.json
+if [ "$1" = "--atualizar" ]; then
+    DIR="$HOME/.cache/stylus-catppuccin"; mkdir -p "$DIR"
+    curl -fsSL -o "$DIR/import.json.tmp" "$URL" || { rm -f "$DIR/import.json.tmp"; echo "falha no download" >&2; exit 1; }
+    [ -s "$DIR/import.json" ] && echo "antes:  $(sha256sum < "$DIR/import.json" | cut -c1-16)  $(stat -c %s "$DIR/import.json") bytes"
+    mv "$DIR/import.json.tmp" "$DIR/import.json"
+    echo "agora:  $(sha256sum < "$DIR/import.json" | cut -c1-16)  $(stat -c %s "$DIR/import.json") bytes"
+    cor=$(cat "$HOME/.config/tema/destaque" 2>/dev/null); [ -n "$cor" ] || exit 0
+    exec "$0" "$cor"
+fi
 cor="$1"; [ -z "$cor" ] && exit 1
 PERFIL=$(ls -d "$HOME"/.config/mozilla/firefox/*.default-release 2>/dev/null | head -1)
 [ -d "$PERFIL" ] || exit 0
 DIR="$HOME/.cache/stylus-catppuccin"; mkdir -p "$DIR"
 BASE="$DIR/import.json"; SAIDA="$DIR/catppuccin-$cor.json"
 
-# pacote oficial (catppuccin/userstyles), renovado a cada 7 dias
-if [ ! -s "$BASE" ] || [ -n "$(find "$BASE" -mtime +7)" ]; then
-    curl -fsSL -o "$BASE.tmp" https://github.com/catppuccin/userstyles/releases/download/all-userstyles-export/import.json \
-        && mv "$BASE.tmp" "$BASE" || rm -f "$BASE.tmp"
+# pacote oficial (catppuccin/userstyles): baixa só se não existir; depois fica fixo até --atualizar
+# (a release é "móvel", sem versão numerada, então fixar = não renovar sozinho)
+if [ ! -s "$BASE" ]; then
+    curl -fsSL -o "$BASE.tmp" "$URL" && mv "$BASE.tmp" "$BASE" || rm -f "$BASE.tmp"
 fi
 [ -s "$BASE" ] || exit 0
 
