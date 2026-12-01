@@ -104,5 +104,6 @@ if pgrep -fx "$YTM_BIN" >/dev/null; then
 fi
 
 ~/.config/hypr/scripts/stylus-tema.sh "$nome"   # sites (Stylus): gera o pacote e oferece importar
+~/.config/hypr/scripts/zapzap-tema.sh "$nome"   # WhatsApp (ZapZap): compila o Catppuccin e reabre o app se estiver aberto
 extra=""; pgrep -x firefox >/dev/null && extra="\nFirefox: a cor nova aparece ao reabrir"
 notify-send -t 4000 -i "$AMOSTRAS/$h.png" "Tema" "Destaque: $nome$extra"
