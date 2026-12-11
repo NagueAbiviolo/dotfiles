@@ -65,7 +65,7 @@ if [ ! -f "$ICONS/$CURSOR/index.theme" ]; then
 fi
 if [ -f "$ICONS/$CURSOR/index.theme" ]; then
     hyprctl setcursor "$CURSOR" 24 >/dev/null
-    gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR"   # apps GTK/XWayland (e o GNOME)
+    DCONF_PROFILE="$C/hypr/dconf-profile" gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR"   # apps GTK/XWayland (banco dconf do Hyprland)
 fi
 
 # --- recarregar o que está aberto ---

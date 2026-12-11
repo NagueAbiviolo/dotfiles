@@ -1,0 +1,5 @@
+# Banco dconf só do Hyprland (~/.config/dconf/hyprland); o GNOME segue no banco "user".
+user-db:hyprland
+system-db:local
+system-db:site
+system-db:distro

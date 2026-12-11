@@ -6,6 +6,7 @@ Clique aplica (via ../wallpaper.sh) e fecha. Esc fecha. Digitar já busca.
 Os dados vêm de indexar.py (rodado sozinho ao abrir se houver imagem nova).
 """
 import json
+import os
 import random
 import subprocess
 import sys
@@ -25,6 +26,11 @@ HOME = Path.home()
 WALLPAPER_SH = HOME / ".config/hypr/scripts/wallpaper.sh"
 ESTADO = HOME / ".cache/wallpaper-seletor.json"
 ATUAL = {"horizontal": HOME / ".cache/wallpaper-atual", "vertical": HOME / ".cache/wallpaper-atual-vertical"}
+# no GNOME (aberto por ~/.config/gnome-rice/wallpaper.py): mesmo seletor, escolhas separadas
+if os.environ.get("WALLPAPER_SESSAO") == "gnome":
+    WALLPAPER_SH = HOME / ".config/gnome-rice/wallpaper.py"
+    ESTADO = HOME / ".cache/wallpaper-seletor-gnome.json"
+    ATUAL = {o: HOME / ".local/state/wallpaper-gnome" / o for o in ("horizontal", "vertical")}
 ONDE = [("horizontal", "󰍹  Horizontal"), ("vertical", "󰍹  Vertical"), ("ambos", "Ambos")]
 FORMATOS = [("todos", "Todos os formatos"), ("paisagem", "Paisagem"), ("retrato", "Retrato")]
 

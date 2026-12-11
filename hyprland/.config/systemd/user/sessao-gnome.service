@@ -1,0 +1,8 @@
+# Roda a cada login no GNOME, antes do gnome-shell (o Hyprland não usa este target).
+[Unit]
+Description=Isola o GNOME das configs do Hyprland
+Before=gnome-session-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/hypr/scripts/sessao.sh gnome

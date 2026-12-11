@@ -1,9 +1,10 @@
 -- Roda uma vez, quando o Hyprland inicia (não roda de novo ao salvar a config)
 -- Avisa o systemd que a sessão gráfica começou: sem isso o portal (compartilhar tela,
 -- seletor de arquivos dos flatpaks) e outros serviços não sobem fora do GNOME.
-local VARS = "WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE DISPLAY"
+local VARS = "WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE DISPLAY DCONF_PROFILE"
 
 hl.on("hyprland.start", function()
+    os.execute("~/.config/hypr/scripts/sessao.sh hyprland")    -- gtk.css Catppuccin (o GNOME usa o dele)
     hl.exec_cmd("dbus-update-activation-environment --systemd " .. VARS .. " && systemctl --user start hyprland-session.target")
     hl.exec_cmd("/usr/libexec/hyprpolkitagent") -- necessário pro pkexec pedir senha
     hl.exec_cmd("waybar")
@@ -23,5 +24,5 @@ end)
 
 -- Ao sair: desliga a sessão do systemd (senão o portal do Hyprland sobra pro GNOME)
 hl.on("hyprland.shutdown", function()
-    os.execute("systemctl --user stop hyprland-session.target; systemctl --user unset-environment HYPRLAND_INSTANCE_SIGNATURE")
+    os.execute("systemctl --user stop hyprland-session.target; systemctl --user unset-environment HYPRLAND_INSTANCE_SIGNATURE DCONF_PROFILE")
 end)
