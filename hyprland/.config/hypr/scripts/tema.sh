@@ -99,7 +99,7 @@ if pgrep -fx "$YTM_BIN" >/dev/null; then
     (
         pkill -TERM -fx "$YTM_BIN"
         for _ in $(seq 40); do pgrep -fx "$YTM_BIN" >/dev/null || break; sleep 0.25; done
-        hyprctl dispatch "hl.exec_cmd(\"'$YTM_BIN'\")" >/dev/null 2>&1
+        hyprctl eval "hl.exec_cmd(\"'$YTM_BIN'\")" >/dev/null 2>&1
     ) &
 fi
 
