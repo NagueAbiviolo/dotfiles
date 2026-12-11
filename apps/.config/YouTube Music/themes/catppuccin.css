@@ -1,9 +1,14 @@
 /* Catppuccin Mocha para YouTube Music
    --ctp-accent / --ctp-accent2 são trocados pelo ~/.config/hypr/scripts/tema.sh */
 html, html[dark], ytmusic-app {
-  --ctp-accent: #89b4fa; --ctp-accent2: #b4befe;
-  --ctp-crust: #11111b; --ctp-mantle: #181825; --ctp-base: #1e1e2e;
-  --ctp-surface0: #313244; --ctp-surface1: #45475a; --ctp-surface2: #585b70;
+  --ctp-accent: #f38ba8; --ctp-accent2: #eba0ac;
+  /* fundos: cinza neutro tingido pela cor de destaque (acompanham o tema.sh) */
+  --ctp-crust: color-mix(in srgb, var(--ctp-accent) 5%, #101010);
+  --ctp-mantle: color-mix(in srgb, var(--ctp-accent) 6%, #161616);
+  --ctp-base: color-mix(in srgb, var(--ctp-accent) 7%, #1b1b1b);
+  --ctp-surface0: color-mix(in srgb, var(--ctp-accent) 10%, #2c2c2c);
+  --ctp-surface1: color-mix(in srgb, var(--ctp-accent) 11%, #404040);
+  --ctp-surface2: color-mix(in srgb, var(--ctp-accent) 12%, #555555);
   --ctp-overlay0: #6c7086; --ctp-subtext0: #a6adc8; --ctp-subtext1: #bac2de;
   --ctp-text: #cdd6f4; --ctp-red: #f38ba8;
   --ctp-accent-soft: color-mix(in srgb, var(--ctp-accent) 18%, transparent);
@@ -13,7 +18,7 @@ html, html[dark], ytmusic-app {
   --ytmusic-general-background-b: var(--ctp-base) !important;
   --ytmusic-general-background-c: var(--ctp-base) !important;
   --ytmusic-brand-background-solid: var(--ctp-mantle) !important;
-  --ytmusic-brand-background-translucent: rgba(24,24,37,.9) !important;
+  --ytmusic-brand-background-translucent: color-mix(in srgb, var(--ctp-mantle) 90%, transparent) !important;
   --ytmusic-nav-bar: var(--ctp-mantle) !important;
   --ytmusic-player-bar-background: var(--ctp-crust) !important;
   --ytmusic-text-primary: var(--ctp-text) !important;
@@ -21,8 +26,8 @@ html, html[dark], ytmusic-app {
   --ytmusic-search-background: var(--ctp-surface0) !important;
   --ytmusic-divider: var(--ctp-surface0) !important;
   --ytmusic-overlay-background-solid: var(--ctp-base) !important;
-  --ytmusic-overlay-background-medium: rgba(17,17,27,.6) !important;
-  --ytmusic-overlay-background-heavy: rgba(17,17,27,.8) !important;
+  --ytmusic-overlay-background-medium: color-mix(in srgb, var(--ctp-crust) 60%, transparent) !important;
+  --ytmusic-overlay-background-heavy: color-mix(in srgb, var(--ctp-crust) 80%, transparent) !important;
 
   --yt-spec-base-background: var(--ctp-base) !important;
   --yt-spec-raised-background: var(--ctp-mantle) !important;
@@ -214,7 +219,7 @@ tp-yt-paper-toast, yt-notification-action-renderer {
 html ytmusic-app-layout #nav-bar-background,
 html #header.ytmusic-item-section-renderer,
 html ytmusic-tabs.stuck {
-  background: rgba(24,24,37,.55) !important;
+  background: color-mix(in srgb, var(--ctp-mantle) 55%, transparent) !important;
   backdrop-filter: blur(14px) saturate(1.3) !important;
 }
 html ytmusic-app-layout #nav-bar-divider { display: none !important; }

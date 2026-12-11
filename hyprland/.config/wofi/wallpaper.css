@@ -1,5 +1,5 @@
 /* Seletor de papel de parede (Super+W) — Catppuccin Mocha */
-@define-color accent #89b4fa; /* destaque: tema.sh troca */
+@define-color accent #f38ba8; /* destaque: tema.sh troca */
 * { font-family: "JetBrainsMono Nerd Font"; font-size: 12px; }
 window { background-color: rgba(30, 30, 46, 0.88); border: 2px solid @accent; border-radius: 14px; }
 #outer-box { padding: 14px; }

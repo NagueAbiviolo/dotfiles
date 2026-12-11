@@ -99,7 +99,7 @@
       "calendar": {
         "mode": "month",
         "format": {
-          "months": "<span color='#89b4fa'><b>{}</b></span>",
+          "months": "<span color='#f38ba8'><b>{}</b></span>",
           "weekdays": "<span color='#7f849c'><b>{}</b></span>",
           "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
         }
@@ -295,7 +295,7 @@
       "calendar": {
         "mode": "month",
         "format": {
-          "months": "<span color='#89b4fa'><b>{}</b></span>",
+          "months": "<span color='#f38ba8'><b>{}</b></span>",
           "weekdays": "<span color='#7f849c'><b>{}</b></span>",
           "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
         }

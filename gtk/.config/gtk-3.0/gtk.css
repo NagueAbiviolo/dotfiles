@@ -1,6 +1,6 @@
 /* Catppuccin Mocha (destaque: tema.sh troca accent_color/accent_bg_color) — override do libadwaita. Apague este arquivo para voltar ao Adwaita. */
-@define-color accent_color #89b4fa;
-@define-color accent_bg_color #89b4fa;
+@define-color accent_color #f38ba8;
+@define-color accent_bg_color #f38ba8;
 @define-color accent_fg_color #11111b;
 @define-color destructive_color #f38ba8;
 @define-color destructive_bg_color #f38ba8;

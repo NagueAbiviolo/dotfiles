@@ -3,7 +3,7 @@
    Os sites continuam com o Stylus. */
 @-moz-document url-prefix("about:"), url-prefix("chrome://browser/content/") {
   :root {
-    --ctp-accent: #89b4fa; /* destaque: tema.sh troca */
+    --ctp-accent: #f38ba8; /* destaque: tema.sh troca */
     --color-accent-primary: var(--ctp-accent) !important;
     --color-accent-primary-hover: color-mix(in srgb, var(--ctp-accent) 85%, white) !important;
     --color-accent-primary-active: color-mix(in srgb, var(--ctp-accent) 70%, white) !important;
@@ -13,6 +13,12 @@
     --focus-outline-color: var(--ctp-accent) !important;
     --newtab-primary-action-background: var(--ctp-accent) !important;
     --link-color: var(--ctp-accent) !important;
+    /* fundos tingidos pela cor de destaque, como no userChrome.css */
+    --newtab-background-color: color-mix(in srgb, var(--ctp-accent) 7%, #1b1b1b) !important;
+    --newtab-background-color-secondary: color-mix(in srgb, var(--ctp-accent) 10%, #2c2c2c) !important;
+    --background-color-canvas: color-mix(in srgb, var(--ctp-accent) 7%, #1b1b1b) !important;
+    --in-content-page-background: color-mix(in srgb, var(--ctp-accent) 7%, #1b1b1b) !important;
+    --in-content-box-background: color-mix(in srgb, var(--ctp-accent) 10%, #2c2c2c) !important;
   }
   ::selection { background: var(--ctp-accent) !important; color: #11111b !important; }
 }

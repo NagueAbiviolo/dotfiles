@@ -1,13 +1,14 @@
 /* Rice Catppuccin Mocha — complementa o tema do AMO (Catppuccin Mocha Mauve).
    --ctp-accent é trocado pelo ~/.config/hypr/scripts/tema.sh (vale ao reabrir o Firefox). */
 :root {
-  --ctp-base: #1e1e2e;
-  --ctp-mantle: #181825;
-  --ctp-crust: #11111b;
-  --ctp-surface0: #313244;
-  --ctp-surface1: #45475a;
+  /* fundos: cinza neutro tingido pela cor de destaque (acompanham o tema.sh) */
+  --ctp-base: color-mix(in srgb, var(--ctp-accent) 7%, #1b1b1b);
+  --ctp-mantle: color-mix(in srgb, var(--ctp-accent) 6%, #161616);
+  --ctp-crust: color-mix(in srgb, var(--ctp-accent) 5%, #101010);
+  --ctp-surface0: color-mix(in srgb, var(--ctp-accent) 10%, #2c2c2c);
+  --ctp-surface1: color-mix(in srgb, var(--ctp-accent) 11%, #404040);
   --ctp-text: #cdd6f4;
-  --ctp-accent: #89b4fa; /* destaque: tema.sh troca */
+  --ctp-accent: #f38ba8; /* destaque: tema.sh troca */
   --rice-radius: 10px;
 }
 
@@ -91,3 +92,26 @@ menupopup, panel { --panel-border-radius: var(--rice-radius) !important; }
   border-color: var(--ctp-accent) !important;
   box-shadow: none !important;
 }
+
+/* Fundos do tema do AMO (Mocha azulado) trocados pelos tingidos da cor de destaque */
+:root, #navigator-toolbox, #sidebar-main, #sidebar-box {
+  --lwt-accent-color: var(--ctp-crust) !important;
+  --lwt-accent-color-inactive: var(--ctp-crust) !important;
+  --toolbox-bgcolor: var(--ctp-crust) !important;
+  --toolbox-bgcolor-inactive: var(--ctp-crust) !important;
+  --toolbar-bgcolor: var(--ctp-base) !important;
+  --toolbar-field-background-color: var(--ctp-mantle) !important;
+  --toolbar-field-focus-background-color: var(--ctp-surface0) !important;
+  --toolbar-field-border-color: transparent !important;
+  --tab-selected-bgcolor: var(--ctp-surface0) !important;
+  --lwt-selected-tab-background-color: var(--ctp-surface0) !important;
+  --lwt-sidebar-background-color: var(--ctp-mantle) !important;
+  --sidebar-background-color: var(--ctp-mantle) !important;
+  --arrowpanel-background: var(--ctp-base) !important;
+  --urlbar-box-bgcolor: var(--ctp-mantle) !important;
+  --urlbar-box-focus-bgcolor: var(--ctp-surface0) !important;
+  --tabpanel-background-color: var(--ctp-base) !important;
+  --newtab-background-color: var(--ctp-base) !important;
+}
+#navigator-toolbox, #titlebar, #TabsToolbar { background-color: var(--ctp-crust) !important; background-image: none !important; }
+#nav-bar, #PersonalToolbar, #sidebar-main, #sidebar-box, #sidebar-header { background-color: var(--ctp-base) !important; background-image: none !important; }
